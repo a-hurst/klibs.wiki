@@ -1,4 +1,4 @@
-KLibs has been tested as working with versions of macOS/OS X from 10.9 to 10.13, but it should work on versions as early as 10.6 provided that they have a working Homebrew installation.
+KLibs has been tested as working with versions of macOS from 10.9 to 10.13, but it should work on versions as early as 10.6 provided that they have a working Homebrew installation.
 
 ## Dependencies
 
