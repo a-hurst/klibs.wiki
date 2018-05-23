@@ -1,5 +1,3 @@
-# Recording Data
-
 Flashing shapes and collecting responses is all fun and good, but they're probably not much use to you as a researcher if you can't store the data from your trials somewhere. In KLibs, all data apart from EyeLink EDF files is stored in a lightweight SQLite database, which we use for collecting data because of the flexibility and organization it allows for when recording and exporting data.
 
 Databases usually aren't that nice to work with unless you already have experience with them, so KLibs provides you with simple Python and command-line interfaces for writing and exporting data that don't require any prior knowledge of SQL to use.
