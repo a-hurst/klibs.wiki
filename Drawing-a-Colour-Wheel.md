@@ -67,7 +67,7 @@ All done! Now, go to the root of your DrawTest experiment folder in a terminal w
 
 ![DrawTest Colour Wheel](https://raw.githubusercontent.com/a-hurst/klibs/testing/docs/markdown/resources/drawtest_colwheel.png)
 
-Well done! You're getting a hang of things already. To quit an experiment once it's launched, you can use either Command-Q on a Mac or Control-Q or Alt-Q on Linux to quit the experiment gracefully. 
+Well done! You're getting a hang of things already. To quit an experiment once it's launched, you can use either Command-Q on a Mac or Control-Q on Windows or Linux to quit the experiment gracefully. 
 
 You'll notice that the experiment exits itself after a couple key presses. This is because by default, KLibs will run a single block of *n* trials, with *n* being the product of the number of different possible factors (in this case, we have 1 factor with 6 possible values, so 6 trials). You can manually set the number of blocks and trials per block in the params.py file in ExpAssets/Config. 
 
