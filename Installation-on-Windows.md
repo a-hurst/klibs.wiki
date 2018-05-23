@@ -1,5 +1,3 @@
-# KLibs on Windows
-
 As of version 0.7.1, KLibs finally runs on Windows! However, because Windows lacks a package manager that lets you easily install things like SDL2 and Git, the setup process is a little more involved. 
 
 Also, please note that Windows support is currently experimental, and that there might be some bugs or quirks that I have yet to fix. If you encounter any, please report them on the project's [Issues page](https://github.com/a-hurst/klibs/issues).
