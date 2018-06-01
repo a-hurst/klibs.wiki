@@ -8,18 +8,22 @@ If you have the [Homebrew package manager](https://brew.sh) installed, you can i
 brew install sdl2 sdl2_ttf sdl2_mixer portaudio
 ```
 
-In addition, it is highly recommended (but not required) that you use a Python installation other than the default one macOS comes with. You can also easily do this with Homebrew:
+As of June 2018, installing packages from the Python Package Index (PyPI) no longer works with the preinstalled Python that comes with any version of macOS, thus preventing KLibs installation. You can fix the issue by installing a fresh version of Python [from Python.org](https://www.python.org/downloads/release/python-2715/) or with Homebrew (recommended):
 
 ```
 brew install python2  # installs a fresh version of Python 2.7
 ```
 
+Alternatively, if you *really* want to use the default system Python for some reason, you will need to install pip 9.0.3 or newer with the following command:
+
+```
+curl https://bootstrap.pypa.io/get-pip.py | python
+```
+
 ## Installation
 
-Once the required libraries (and optionally a fresh Python) have been installed, you can then install KLibs using the **pip** package manager by running the following in a terminal:
+Once the required libraries (and optionally a fresh Python) have been installed, you can then install KLibs using the **pip** package manager by running the following in a Terminal window:
 
 ```
 pip install git+https://github.com/a-hurst/klibs.git
 ```
-
-Note that if you're using macOS system-default Python, you'll have to add `sudo -H ` to the beginning of the command in order for it to install.
