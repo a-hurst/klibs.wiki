@@ -16,7 +16,7 @@ To illustrate, let's take a look at the following code:
 
 ```python
 def setup_response_collector(self):
-    self.rc.uses(RC_KEYPRESS) # listen for keypress responses
+    self.rc.uses(KeyPressResponse) # listen for keypress responses
     self.rc.terminate_after = [2000, TK_MS] # end collection loop after 2000ms
     self.rc.display_callback = self.resp_callback # run the self.resp_callback method every loop
     self.rc.flip = True # flip the screen at the end of every loop
@@ -24,7 +24,7 @@ def setup_response_collector(self):
     self.rc.keypress_listener.interrupts = True # end collection loop if a valid key is pressed
 ```
 
-The `self.rc.uses` method is used to define which response listeners should be used during the collection loop. The constants that correspond to the different types of responses are given below in the "response types" section. You can either pass a single response type to it as shown above, or you can pass a list of different response types (e.g. `self.rc.uses([RC_KEYPRESS, RC_AUDIO])`) and the ResponseCollector will check each of the corresponding listeners for input every loop during collection.
+The `self.rc.uses` method is used to define which response listeners should be used during the collection loop. The names of the different types of built-in listener are given below in the "response types" section. You can either pass a single response type to it as shown above, or you can pass a list of different response types (e.g. `self.rc.uses([KeyPressResponse, AudioResponse])`) and the ResponseCollector will check each of the corresponding listeners for input every loop during collection.
 
 The `self.rc.terminate_after` attribute is used indicate the maximum amount of time that the ResponseCollector should wait for a response before exiting and moving on. This is given in the form of a List with two elements: the first being the number of time units to wait (e.g. 2000), and the second being either `TK_S` or `TK_MS`, to indicate whether your interval is in seconds or milliseconds, respectively. The constants `TK_S` and `TK_MS` are defined in the KLibs module 'KLConstants' and must be imported from there in your imports before they can be used in your experiment.
 
@@ -90,54 +90,24 @@ As mentioned before, ResponseCollectors use one or more response listeners that 
 ### Keypress Listener
 
 ```python
-self.rc.uses(RC_KEYPRESS) # to enable listener
+self.rc.uses(KeyPressResponse) # to enable listener
 self.rc.keypress_listener # to access/configure listener
 ```
 
-Most cognitive science experiments involve at least some input from the keyboard, such as pressing "z" to indicate a target was on the left side of the screen and "/" to indicate it was on the right side. The Keypress listener makes this pretty easy: once you've configured the timeout and display callback for the ResponseCollector, all you need to do is define a KeyMap object to tell it which keys to watch for input from.
-
-To define a KeyMap for the Keypress listener to use, you first need to import the KeyMap object from KLKeyMap in your imports section, as well as the sdl2 module:
-
-```python
- __author__ = "Your Name"
-
-import klibs
-from klibs import P
-# ...
-from klibs.KLKeyMap import KeyMap # add this line
-
-import sdl2 # and this one
-```
-
-Then you can define a KeyMap object with the following structure, preferably within the setup block of your experiment:
-
-```python
-# Initialize ResponseCollector keymap
-self.keymap = KeyMap(
-    'target_response', # Name
-    ['z', '/'], # UI labels
-    ['left', 'right'], # Data labels
-    [sdl2.SDLK_z, sdl2.SDLK_SLASH] # SDL2 Keycodes
-)
-```
-
-Let's break that down a bit: the first two arguments are the *name* of the keymap and the *UI labels* (characters or plain English names of the keys being used). Neither of these really affect anything in this context, so just make sure they're informative to someone reading your code. 
-
-The next argument is the *data labels* for the keys being used. When one of these keys is pressed during the collection loop, the response value returned will be the data label associated with the key (e.g. in this case, if you pressed 'z' during collection with the above keymap, the return value of `self.rc.keypress_listener.response(rt=False)` would be 'left'). 
-
-The fourth and final argument for the KeyMap object are the *SDL2 Keycodes* that correspond to the keys you want to watch for input from. These are the unique identifiers that SDL2 uses internally for identifying individual keys on the keyboard. To figure out what keycodes correspond to the keys you want to use, you can use [the Keycode lookup table](https://wiki.libsdl.org/SDL_Keycode) in the official SDL2 docs. Note that the number of UI labels, data labels and keycodes all have to be equal and in the same order for the KeyMap to work properly.
-
-Now, once you've defined your KeyMap, all you need to do is assign it to your ResponseCollector's keypress listener (assuming you've already enabled the listener with `self.rc.uses()`):
+Most cognitive science experiments involve at least some input from the keyboard, such as pressing "z" to indicate a target was on the left side of the screen and "/" to indicate it was on the right side. The Keypress listener makes this pretty easy: once you've configured the timeout and display callback for the ResponseCollector, all you need to do is define a key map (in the form of a Python dict) to tell it which keys to watch for input from and what the response values of those keys should be. For example:
 
 ```python
 # within setup_response_collector(), after self.rc.uses
-self.rc.keypress_listener = self.keymap
+self.rc.keypress_listener.key_map = {'z': "left", '/': "right"}
 ```
+
+tells the KeyPressResponse listener to listen for input from the "z" and "/" keys on the keyboard, and to record responses from those keys as "left" and "right" responses, respectively.
+
 
 ### Colour Selection Listener
 
 ```python
-self.rc.uses(RC_COLORSELECT) # to enable listener
+self.rc.uses(ColorWheelResponse) # to enable listener
 self.rc.color_listener # to access/configure listener
 ```
 
@@ -168,7 +138,7 @@ Then, in the 'setup\_response\_collector' section you need to enable the colour 
 
 ```python
 def setup_response_collector(self):
-    self.rc.uses(RC_COLORSELECT) # enable colour wheel responses
+    self.rc.uses(ColorWheelListener) # enable colour wheel responses
     self.rc.terminate_after = [8, TK_S] # break loop if no response after 8 seconds
     self.rc.display_callback = self.wheel_callback # set display callback
     self.rc.color_listener.set_wheel(self.wheel) # set your colour wheel object as the wheel to use
@@ -208,7 +178,7 @@ These parameters let you specify what kind of value you want the colour listener
 ### Audio response listener
 
 ```python
-self.rc.uses(RC_AUDIO) # to enable listener
+self.rc.uses(AudioListener) # to enable listener
 self.rc.audio_listener # to access/configure listener
 ```
 
