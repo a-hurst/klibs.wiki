@@ -4,15 +4,12 @@ Also, please note that Windows support is currently experimental, and that there
 
 ## Installation
 
-Only Python 2.7 is currently supported on Windows systems. This is because one of KLibs' dependencies (the aggdraw module) currently requires a working C++ compiler in order to install, and this is a significantly more involved process for Python 3.6 than it is for 2.7.
+Both Python 2.7 and Python 3.4+ (32-bit and 64-bit) are supported on Windows systems. If you are trying to replicate an existing KLibs experiment and don't know which version to choose, check its README file to see which version of Python it was written for. If a project supports both, Python 3 is preferable.
 
-However, if you *do* manage to get a working compiler installed for Python 3.6 for Windows (and install Git and SDL2 as per the instructions below), it *should* work without issue.
 
 ### Dependencies
 
-- Install [Python 2.7 for Windows](https://www.python.org/downloads/release/python-2715/) (download the 'x86-64' version if you're not sure which one to get). Make sure to select "Add python.exe to path" during installation as shown in [this guide](https://www.howtogeek.com/197947/how-to-install-python-on-windows/).
-
-- Install the [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-ca/download/details.aspx?id=44266) (required for building the aggdraw dependency).
+- Install either [Python 2.7](https://www.python.org/downloads/release/python-2715/) or [Python 3.7](https://www.python.org/downloads/release/python-371/) for Windows (download the 'x86-64' executable version if you're not sure which one to get). Make sure to select "Add python.exe to path" during installation as shown in [this guide](https://www.howtogeek.com/197947/how-to-install-python-on-windows/).
 
 - Install the latest version of [Git for Windows](https://git-scm.com/downloads).
 
