@@ -13,7 +13,6 @@ Both Python 2.7 and Python 3.4+ (32-bit and 64-bit) are supported on Windows sys
 
 - Install the latest version of [Git for Windows](https://git-scm.com/downloads).
 
-- Download the [SDL2](https://www.libsdl.org/download-2.0.php), [SDL2\_ttf](https://www.libsdl.org/projects/SDL_ttf/), and [SDL2\_Mixer](https://www.libsdl.org/projects/SDL_mixer/) runtime libraries matching the architecture of your Python install (64-bit if you installed the x86-64 version of Python, 32-bit if you installed the x86 version), and copy all the `.dll` files within each into your computer's `C:\Windows\` folder. You will need administrator privileges to do this.
 
 ### Installing KLibs
 
@@ -22,8 +21,14 @@ Both Python 2.7 and Python 3.4+ (32-bit and 64-bit) are supported on Windows sys
 - Run the command `pip install git+https://github.com/a-hurst/klibs.git` in the terminal window that appears. If the C++ compiler from above was installed correctly, this command should install KLibs to your system without errors.
 	- If you recieve an error saying that the command "pip" could not be found, it means that 'Add python.exe to path' was not selected during Python installation. If this is the case, you should re-run the Python installer with that option selected.
 
+- Run the following additional commands to install the SDL2 libraries required to run KLibs (Note: these will be installed within your Python environment alone and will not affect other installs of SDL or SDL2 on your system):
+        - `pip install -U git+https://github.com/a-hurst/py-sdl2.git@sdl2dll`
+        - `pip install -U git+https://github.com/a-hurst/pysdl2-dll.git@master`
+
 - Try running `klibs --help` from the command line to test out your new KLibs install. If you see a help screen and no errors, everything should be working as intended!
 
 ### Notes
 
 It is highly recommended that you run KLibs using the 'Git Bash' program installed along with Git for Windows. Unlike the default Windows command prompt (`cmd.exe`), Git Bash properly supports the colour output used extensively by the KLibs command-line interface, and includes many additional features (e.g. tab completion of filenames) that are missing from the default Windows shell. KLibs can still be run with `cmd.exe` and other terminal emulators for Windows, but some text might not be rendered to the terminal properly.
+
+If installing SDL2 with pysdl2-dll does not work you will need to install SDL2 on your system manually. To do this, download the [SDL2](https://www.libsdl.org/download-2.0.php), [SDL2\_ttf](https://www.libsdl.org/projects/SDL_ttf/), and [SDL2\_Mixer](https://www.libsdl.org/projects/SDL_mixer/) runtime libraries matching the architecture of your Python install (64-bit if you installed the x86-64 version of Python, 32-bit if you installed the x86 version), and copy all the `.dll` files within each into your computer's `C:\Windows\` folder. You will need administrator privileges to do this.
