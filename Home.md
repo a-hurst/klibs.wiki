@@ -3,7 +3,8 @@ Welcome to the KLibs documentation! Contained within are instructions for using 
 ### Installation
 
 * [[Installing on macOS/OS X|Installation on macOS]]
-* [[Installing on Windows (Experimental)|Installation on Windows]]
+* [[Installing on Windows (Beta)|Installation on Windows]]
+* [[Installing Optional Dependencies (Audio Responses & EyeLink Support)|Installing Optional Dependencies]]
 
 ### User's Guide
 
